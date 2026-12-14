@@ -1,28 +1,19 @@
-#[allow(unused)]
-mod entity;
-#[allow(unused)]
-mod player;
 mod traits;
-#[allow(unused)]
-mod room;
+mod player;
 
-use player::Player;
 use traits::{
-	HasName,
-	Greeter,
+	Named, NamedMut,
 };
-use room::Room;
+use player::Player;
 
 struct Game {
 	player: Player,
-	room: Room,
 }
 
 impl Game {
 	fn new() -> Self {
 		Self {
-			player: Player::new("Player"),
-			room: Room::new("TestRoom"),
+			player: Player::new("Dieter".to_string())
 		}
 	}
 }
@@ -35,13 +26,12 @@ pub fn run() {
 fn init() -> Game {
 	println!("Start initialization");	
 	let game = Game::new();
+	println!("Initialization done");
 	game
 }
 
 fn main_loop(game: &mut Game) {
-	game.player.greet();
-	game.player.name_set("Test2");
-	game.player.greet();
-	
-	game.room.greet();
+	println!("{}", game.player.name());
+	game.player.set_name("Dietalamor".to_string());
+	println!("{}", game.player.name());
 }
