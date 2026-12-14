@@ -1,5 +1,6 @@
 use super::traits::{Named, NamedMut};
 
+#[derive(Debug)]
 pub struct Player {
 	name: String,
 }
@@ -18,6 +19,6 @@ impl Named for Player {
 
 impl NamedMut for Player {
 	fn set_name(&mut self, name: impl Into<String>) {
-		self.name = name.into()
+		self.name = name.into();
 	}
 }

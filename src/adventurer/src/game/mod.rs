@@ -4,6 +4,7 @@ mod traits;
 use player::Player;
 use traits::{Named, NamedMut};
 
+#[derive(Debug)]
 struct Game {
 	player: Player,
 }
@@ -25,12 +26,9 @@ impl Game {
 	}
 }
 
-impl Default for Game {
-	fn default() -> Self {
-		Self::new()
-	}
-}
-
 pub fn run() {
-	Game::default().tick();
+	let mut game = Game::new();
+	game.tick();
+	
+	println!("{:#?}", game);
 }
