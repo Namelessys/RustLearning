@@ -1,13 +1,11 @@
-use super::traits::{
-	Named, NamedMut
-};
+use super::traits::{Named, NamedMut};
 
 pub struct Player {
 	name: String,
 }
 
 impl Player {
-	pub fn new(name: String) -> Player {
+	pub fn new(name: impl Into<String>) -> Self {
 		Self {
 			name: name.into()
 		}
@@ -19,5 +17,5 @@ impl Named for Player {
 }
 
 impl NamedMut for Player {
-	fn set_name(&mut self, name: String) {self.name = name}
+	fn set_name(&mut self, name: impl Into<String>) {self.name = name.into()}
 }

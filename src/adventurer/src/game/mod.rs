@@ -12,26 +12,27 @@ struct Game {
 
 impl Game {
 	fn new() -> Self {
-		Self {
-			player: Player::new("Dieter".to_string())
-		}
+		println!("Start initialization");	
+		let game = Self {
+			player: Player::new("Dieter")
+		};
+		println!("Initialization done");
+		game
+	}
+	
+	fn tick(&mut self) {
+		println!("{}", self.player.name());
+		self.player.set_name("Dietalamor");
+		println!("{}", self.player.name());
+	}
+}
+
+impl Default for Game {
+	fn default() -> Self {
+		Self::new()
 	}
 }
 
 pub fn run() {
-	let mut game = init();
-	main_loop(&mut game);
-}
-
-fn init() -> Game {
-	println!("Start initialization");	
-	let game = Game::new();
-	println!("Initialization done");
-	game
-}
-
-fn main_loop(game: &mut Game) {
-	println!("{}", game.player.name());
-	game.player.set_name("Dietalamor".to_string());
-	println!("{}", game.player.name());
+	Game::default().tick();
 }

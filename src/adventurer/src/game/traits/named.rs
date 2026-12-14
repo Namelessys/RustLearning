@@ -3,5 +3,5 @@ pub trait Named {
 }
 
 pub trait NamedMut: Named {
-	fn set_name(&mut self, name: String);
+	fn set_name(&mut self, name: impl Into<String>);
 }
