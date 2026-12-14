@@ -1,1 +1,1 @@
-this is jsut a repo i use to backup the stuff i do while learning the rust language.
+this is just a repo i use to backup the stuff i do while learning the rust language.
