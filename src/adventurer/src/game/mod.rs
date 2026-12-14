@@ -11,11 +11,9 @@ struct Game {
 
 impl Game {
 	fn new() -> Self {
-		println!("Start initialization");
 		let game = Self {
 			player: Player::new("Dieter"),
 		};
-		println!("Initialization done");
 		game
 	}
 
@@ -27,8 +25,8 @@ impl Game {
 }
 
 pub fn run() {
+	println!("Start initialization");
 	let mut game = Game::new();
+	println!("Initialization done");
 	game.tick();
-	
-	println!("{:#?}", game);
 }
