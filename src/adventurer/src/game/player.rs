@@ -6,16 +6,18 @@ pub struct Player {
 
 impl Player {
 	pub fn new(name: impl Into<String>) -> Self {
-		Self {
-			name: name.into()
-		}
+		Self { name: name.into() }
 	}
 }
 
 impl Named for Player {
-	fn name(&self) -> &str { &self.name }
+	fn name(&self) -> &str {
+		&self.name
+	}
 }
 
 impl NamedMut for Player {
-	fn set_name(&mut self, name: impl Into<String>) {self.name = name.into()}
+	fn set_name(&mut self, name: impl Into<String>) {
+		self.name = name.into()
+	}
 }

@@ -4,7 +4,7 @@ enum Val {
 	Text(String),
 }
 
-pub fn test() {	
+pub fn test() {
 	let test = Val::Int(3);
 	println!("TEST");
 	match test {
@@ -12,4 +12,3 @@ pub fn test() {
 		_ => println!("Nothing"),
 	}
 }
-
