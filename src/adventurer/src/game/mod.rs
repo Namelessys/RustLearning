@@ -2,7 +2,7 @@ mod player;
 mod traits;
 
 use player::Player;
-use traits::{Named, NamedMut};
+use traits::{Named, NamedMut, Greeter};
 
 #[derive(Debug)]
 struct Game {
@@ -11,16 +11,16 @@ struct Game {
 
 impl Game {
 	fn new() -> Self {
-		let game = Self {
+		Self {
 			player: Player::new("Dieter"),
-		};
-		game
+		}
 	}
 
 	fn tick(&mut self) {
 		println!("{}", self.player.name());
 		self.player.set_name("Dietalamor");
 		println!("{}", self.player.name());
+		self.player.greet();
 	}
 }
 

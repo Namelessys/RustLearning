@@ -1,4 +1,4 @@
-use super::traits::{Named, NamedMut};
+use super::traits::{Named, NamedMut, Greeter};
 
 #[derive(Debug)]
 pub struct Player {
@@ -20,5 +20,11 @@ impl Named for Player {
 impl NamedMut for Player {
 	fn set_name(&mut self, name: impl Into<String>) {
 		self.name = name.into();
+	}
+}
+
+impl Greeter for Player {
+	fn greet(&self) {
+		println!("Hi, my name is {}", self.name());
 	}
 }
